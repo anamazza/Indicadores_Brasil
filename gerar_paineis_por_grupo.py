@@ -52,6 +52,11 @@ CSS_LOGO = """
 .titulo-com-logo h1{margin:0 !important}
 .logo-grupo{width:78px; height:78px; flex:0 0 auto; border-radius:14px; object-fit:cover; box-shadow:0 2px 10px rgba(0,0,0,.28)}
 @media (max-width:640px){ .titulo-com-logo{gap:.7rem} .logo-grupo{width:54px; height:54px; border-radius:10px} }
+/* página principal da réplica: botão de volta ao painel geral (mesmo desenho do botão "Página principal" dos painéis) */
+.voltar-geral{display:flex; width:fit-content; align-items:center; gap:.4rem; margin-top:1.2rem; text-decoration:none;
+  background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.35); color:#FFF;
+  border-radius:999px; padding:.42rem 1rem; font-size:.86rem; font-weight:800; transition:background .15s}
+.voltar-geral:hover{background:rgba(255,255,255,.24)}
 </style>
 """
 
@@ -215,6 +220,10 @@ def pagina_principal(g):
     h1 = "<h1>Atenção Obstétrica e Neonatal e de Gestão das Maternidades Apoiadas pelo IFF</h1>"
     html = titulo_com_logo(html, h1, f"<h1>{g['titulo']}</h1>", g, onde)
     html = troca(html, "indicadores das maternidades dos grupos Estratégicas, HU Brasil e QUALINEO 3", f"indicadores das maternidades do grupo {g['nome']}", onde, 1, 1)
+    # 29/11/2026 (Ana): botão para voltar ao painel geral, logo abaixo do texto de apresentação. O endereço é
+    # relativo (a pasta da réplica fica dentro do painel geral)
+    html = troca(html, '\n  <div class="boas-vindas" id="boasVindas"',
+                 '\n  <a class="voltar-geral" href="../">← Voltar ao painel geral</a>\n\n  <div class="boas-vindas" id="boasVindas"', onde, 1, 1)
     # a réplica não é aplicativo instalável: sem manifesto e sem service worker (o do painel completo tem outro escopo)
     html, n1 = re.subn(r'<link rel="manifest"[^>]*>\s*', "", html)
     html, n2 = re.subn(r'navigator\.serviceWorker\.register\("sw\.js"\)\.catch\(function\(\)\{\}\);', "", html)
