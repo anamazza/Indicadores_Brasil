@@ -24,13 +24,16 @@ Regras
 
 Uso (na raiz do repositório, depois de montar os quatro painéis e a página principal):
     py -3.12 gerar_paineis_por_grupo.py [pasta_de_saida]
-Saída padrão: ../Paineis_por_grupo/<grupo>/ (fora do repositório). O script confere o resultado e para se achar,
-em uma réplica, alguma unidade de outro grupo."""
-import base64, io, json, os, re, shutil, sys
+Saída padrão: as pastas hu-brasil/ e qualineo-3/ do próprio repositório, publicadas junto com o site (a página
+principal do painel completo tem um botão para cada uma). O script confere o resultado e para se achar, em uma
+réplica, alguma unidade de outro grupo. Cada réplica leva um replica.json com a impressão digital das páginas de
+origem; o verificar_site.py reprova a publicação se o painel completo mudar e as réplicas não forem geradas de novo."""
+import base64, hashlib, io, json, os, re, shutil, sys
+from datetime import date
 
 sys.stdout.reconfigure(encoding="utf-8")
 REPO = os.path.dirname(os.path.abspath(__file__))
-SAIDA = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(REPO), "Paineis_por_grupo")
+SAIDA = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else REPO
 BASE_URL = "https://anamazza.github.io/Indicadores_Brasil/"
 PROJETO = "Qualificação do Modelo de Gestão em Maternidades Estratégicas na Rede de Atenção à Saúde Materna e Neonatal"
 
@@ -202,6 +205,10 @@ def painel_estrutura(grupo, g):
 def pagina_principal(g):
     onde = f"{g['pasta']}/index"
     html = le(os.path.join(REPO, "index.html"))
+    # os botões das réplicas existem só na página principal do painel completo
+    html, n0 = re.subn(r"\s*<!-- POR-GRUPO:INICIO.*?<!-- POR-GRUPO:FIM -->", "", html, flags=re.S)
+    if n0 != 1:
+        raise SystemExit(f"ERRO ({onde}): bloco dos painéis por grupo não encontrado na página principal")
     html = comuns(html, g, onde, "")
     html = troca(html, "<title>Painéis de Indicadores · Maternidades Estratégicas · IFF/Fiocruz</title>", f"<title>{g['titulo']}</title>", onde, 1, 1)
     html = troca(html, "Painéis de Indicadores · Maternidades Estratégicas · 2019", f"Painéis de Indicadores · Maternidades {g['nome']} · 2019", onde, 1, 1)
@@ -218,7 +225,19 @@ def pagina_principal(g):
     os.makedirs(dst, exist_ok=True)
     for f in ("maos-192.png", "maos-180.png"):
         shutil.copy2(os.path.join(REPO, "icons", f), os.path.join(dst, f))
-    grava(os.path.join(SAIDA, g["pasta"], ".nojekyll"), "")
+
+
+ORIGENS = ["index.html", "nascimentos/index.html", "internacao/index.html", "mortalidade/index.html",
+           "habilitacoes/index.html", "habilitacoes/universo_cnes.json", "gerar_paineis_por_grupo.py"]
+
+
+def impressoes():
+    """Impressão digital dos arquivos de que as réplicas dependem (sem diferença de fim de linha)."""
+    out = {}
+    for rel in ORIGENS:
+        dados = open(os.path.join(REPO, *rel.split("/")), "rb").read().replace(b"\r\n", b"\n")
+        out[rel] = hashlib.sha1(dados).hexdigest()
+    return out
 
 
 def confere(grupo, g, completos, por_painel, estrutura):
@@ -278,6 +297,9 @@ if __name__ == "__main__":
         estrutura = painel_estrutura(grupo, g)
         pagina_principal(g)
         n, demais = confere(grupo, g, completos, por_painel, estrutura)
+        grava(os.path.join(pasta, "replica.json"), json.dumps({
+            "grupo": grupo, "nome": g["nome"], "geradoEm": date.today().isoformat(), "unidades": n,
+            "origem": impressoes()}, ensure_ascii=False, indent=1))
         tam = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(pasta) for f in fs) // 1024
         print(f"{g['pasta']}: {n} maternidades do grupo {g['nome']} nos quatro painéis; no Perfil e Estrutura, {demais} demais "
               f"unidades do CNES; {tam} KB em {pasta}")

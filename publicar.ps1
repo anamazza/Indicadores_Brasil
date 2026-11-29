@@ -57,6 +57,10 @@ Etapa "pagina principal (carimbos)"
 py -3.12 montar_pagina.py
 if ($LASTEXITCODE -ne 0) { Falha "montar_pagina.py falhou" }
 
+Etapa "replicas por grupo (HU Brasil e QUALINEO 3)"
+py -3.12 gerar_paineis_por_grupo.py
+if ($LASTEXITCODE -ne 0) { Falha "gerar_paineis_por_grupo.py falhou" }
+
 Etapa "verificacao do site"
 py -3.12 verificar_site.py
 if ($LASTEXITCODE -ne 0) { Falha "verificar_site.py reprovou; nada foi commitado" }

@@ -64,6 +64,9 @@ jobs:
       - name: Remontar a página principal (carimbos de atualização)
         run: python montar_pagina.py
 
+      - name: Gerar as réplicas por grupo (HU Brasil e QUALINEO 3)
+        run: python gerar_paineis_por_grupo.py
+
       - name: Verificar o site
         run: python verificar_site.py
 

@@ -314,6 +314,37 @@ for p in ("nascimentos", "internacao", "mortalidade"):
 if achados: falha("; ".join(achados))
 else: ok("ficha de cadastro e habilitações fora dos perfis de Nascimentos, Internação e Mortalidade, com link para o Painel de Perfil e Estrutura")
 
+# réplicas por grupo (29/11/2026, pedido da coordenação): hu-brasil/ e qualineo-3/ são geradas a partir do painel
+# completo por gerar_paineis_por_grupo.py. Aqui se confere que existem, que foram geradas das páginas atuais (se o
+# painel completo mudou, é preciso gerar de novo) e que cada uma só tem unidades do seu grupo.
+print("== réplicas por grupo")
+try:
+    import gerar_paineis_por_grupo as _rep
+    _atual = _rep.impressoes()
+    for _g, _info in _rep.GRUPOS.items():
+        _pasta = os.path.join(RAIZ, _info["pasta"])
+        _carimbo = os.path.join(_pasta, "replica.json")
+        if not os.path.exists(_carimbo):
+            falha(f"{_info['pasta']}: réplica não gerada (rodar gerar_paineis_por_grupo.py)"); continue
+        _c = json.load(open(_carimbo, encoding="utf-8"))
+        _velhos = [k for k, v in _atual.items() if _c.get("origem", {}).get(k) != v]
+        if _velhos:
+            falha(f"{_info['pasta']}: réplica desatualizada em relação a {', '.join(_velhos)} (rodar gerar_paineis_por_grupo.py)"); continue
+        _ruins = []
+        for _p in ("nascimentos", "internacao", "mortalidade"):
+            _d = dados_do_js(os.path.join(_pasta, _p, "index.html"))
+            if len(_d["maternidades"]) != _c["unidades"] or any(m.get("conjuntos") != [_g] for m in _d["maternidades"]):
+                _ruins.append(_p)
+        _d = dados_do_js(os.path.join(_pasta, "habilitacoes", "index.html"))
+        if len(_d["maternidades"]) != _c["unidades"] or any(m.get("grupos") != [_g] for m in _d["maternidades"]):
+            _ruins.append("habilitacoes")
+        if "POR-GRUPO" in open(os.path.join(_pasta, "index.html"), encoding="utf-8").read():
+            _ruins.append("página principal com os botões dos outros grupos")
+        if _ruins: falha(f"{_info['pasta']}: unidades fora do grupo ou em número diferente em {', '.join(_ruins)}")
+        else: ok(f"{_info['pasta']}: {_c['unidades']} maternidades do grupo {_info['nome']} nos quatro painéis, geradas das páginas atuais")
+except Exception as e:
+    falha(f"réplicas por grupo: não foi possível conferir ({e})")
+
 print()
 if avisos:
     print(f"{len(avisos)} aviso(s).")
