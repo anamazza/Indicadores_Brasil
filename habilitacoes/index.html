@@ -405,9 +405,9 @@ table.dados tr.total td{font-weight:800; border-top:2px solid #1B5F51}
     <h1 style="margin-top:.6rem">Perfil e Estrutura das Maternidades</h1>
     <p class="sub">Rede de Atenção à Saúde Materna e Neonatal · habilitações registradas no CNES para todas as unidades com leitos obstétricos ou neonatais do SUS, com a identificação das unidades apoiadas nos três grupos: consulta individual com a ficha de cada unidade, habilitações por grupo e por local, e mapa por território.</p>
     <div class="hero-blocos" id="heroGrupos">
-      <span><i class="bolinha bola-apoiada"></i>Estratégicas</span>
-      <span><i class="bolinha bola-ebserh"></i>HU Brasil</span>
-      <span><i class="bolinha bola-qualineo"></i>QUALINEO 3</span>
+      <span data-grupo-fixo="apoiada"><i class="bolinha bola-apoiada"></i>Estratégicas</span>
+      <span data-grupo-fixo="ebserh"><i class="bolinha bola-ebserh"></i>HU Brasil</span>
+      <span data-grupo-fixo="qualineo"><i class="bolinha bola-qualineo"></i>QUALINEO 3</span>
     </div>
     <div class="hero-links" aria-label="Navegação">
       <a href="https://anamazza.github.io/Indicadores_Brasil/">← Página principal</a>
@@ -439,15 +439,15 @@ table.dados tr.total td{font-weight:800; border-top:2px solid #1B5F51}
     </div>
     <div class="grid-2">
       <div class="dossie-conjuntos">
-        <div class="dossie-conj">
+        <div class="dossie-conj" data-grupo-fixo="apoiada">
           <p class="rot-conj"><span class="bolinha bola-apoiada"></span>Estratégicas <b id="nApoiada"></b></p>
           <div class="mapa-controles"><select id="selUnidadeApoiada" style="min-width:340px; flex:1"></select><button class="chip chip-acao" data-sel="selUnidadeApoiada">Abrir ficha →</button></div>
         </div>
-        <div class="dossie-conj">
+        <div class="dossie-conj" data-grupo-fixo="ebserh">
           <p class="rot-conj"><span class="bolinha bola-ebserh"></span>HU Brasil <b id="nEbserh"></b></p>
           <div class="mapa-controles"><select id="selUnidadeEbserh" style="min-width:340px; flex:1"></select><button class="chip chip-acao" data-sel="selUnidadeEbserh">Abrir ficha →</button></div>
         </div>
-        <div class="dossie-conj">
+        <div class="dossie-conj" data-grupo-fixo="qualineo">
           <p class="rot-conj"><span class="bolinha bola-qualineo"></span>QUALINEO 3 <b id="nQualineo"></b></p>
           <div class="mapa-controles"><select id="selUnidadeQualineo" style="min-width:340px; flex:1"></select><button class="chip chip-acao" data-sel="selUnidadeQualineo">Abrir ficha →</button></div>
         </div>
@@ -582,9 +582,9 @@ table.dados tr.total td{font-weight:800; border-top:2px solid #1B5F51}
       <div class="acordeao-corpo">
         <p class="suave" style="margin-bottom:.55rem">Unidades do recorte acima (território, conjunto de unidades e habilitação). As unidades apoiadas aparecem nas coordenadas do cadastro CNES, com o nome ao lado. As demais são reunidas em um ponto cinza por município, na sede municipal: o ponto cresce com o número de unidades e, ao ser tocado, lista as unidades para abrir a ficha. Precisa de internet para o fundo (OpenStreetMap).</p>
         <p class="legenda-pontos">
-          <span class="item"><span class="bolinha bola-apoiada"></span>Estratégicas</span>
-          <span class="item"><span class="bolinha bola-ebserh"></span>HU Brasil</span>
-          <span class="item"><span class="bolinha bola-qualineo"></span>QUALINEO 3</span>
+          <span class="item" data-grupo-fixo="apoiada"><span class="bolinha bola-apoiada"></span>Estratégicas</span>
+          <span class="item" data-grupo-fixo="ebserh"><span class="bolinha bola-ebserh"></span>HU Brasil</span>
+          <span class="item" data-grupo-fixo="qualineo"><span class="bolinha bola-qualineo"></span>QUALINEO 3</span>
           <span class="item"><span class="bolinha bola-demais"></span>demais unidades, por município</span>
           <span class="item suave">unidade em mais de um grupo recebe a cor do primeiro nesta ordem</span>
         </p>
@@ -704,7 +704,11 @@ const DS = Object.fromEntries(TIPOS.map(t => [t.co, t.ds]));
 const ORIGEM = Object.fromEntries(TIPOS.map(t => [t.co, t.origem]));
 const GRUPOS = DADOS.grupos;                       // {apoiada, ebserh, qualineo} -> rótulo
 const GRUPO_CURTO = {apoiada: "Estratégicas", ebserh: "HU Brasil", qualineo: "QUALINEO 3"};
-const ORDEM_GRUPO = ["apoiada", "ebserh", "qualineo"];
+/* 29/11/2026 (coordenação): réplicas do painel com um só grupo (HU Brasil ou QUALINEO 3). A réplica define
+   GRUPO_PAINEL antes deste arquivo e traz como apoiadas só as unidades do grupo; as dos outros grupos entram entre
+   as demais unidades do CNES, sem marca de grupo. No painel completo a constante não existe e nada muda. */
+const GRUPO_UNICO = (typeof GRUPO_PAINEL === "string") ? GRUPO_PAINEL : null;
+const ORDEM_GRUPO = GRUPO_UNICO ? [GRUPO_UNICO] : ["apoiada", "ebserh", "qualineo"];
 const COR_GRUPO = {apoiada: {fundo: "#279261", borda: "#154A4B"}, ebserh: {fundo: "#2471A3", borda: "#103B5E"}, qualineo: {fundo: "#5FB0D9", borda: "#1B6B8F"}};
 const COR_DEMAIS = {fundo: "#9AA9B5", borda: "#5F7180"};
 const SEM_PRAZO = "99/9999";
@@ -796,7 +800,10 @@ const porUFNome = (a, b) => (a.uf || "").localeCompare(b.uf || "") || a.nome.loc
 const porAcompUFNome = (a, b) => (b.acomp - a.acomp) || porUFNome(a, b);
 
 /* recorte comum às seções: grupo de unidades, região, estado e tipo de leito SUS */
-const ESCOPOS = [
+const ESCOPOS = GRUPO_UNICO ? [
+  {id: "todas", rot: "Todas as unidades", longo: "todas as unidades com leitos obstétricos ou neonatais SUS"},
+  {id: "acomp", rot: GRUPO_CURTO[GRUPO_UNICO], longo: "unidades do grupo " + GRUPO_CURTO[GRUPO_UNICO]},
+] : [
   {id: "todas", rot: "Todas as unidades", longo: "todas as unidades com leitos obstétricos ou neonatais SUS"},
   {id: "acomp", rot: "Apoiadas", longo: "unidades apoiadas (os três grupos)"},
   {id: "apoiada", rot: "Estratégicas", longo: GRUPOS.apoiada},
@@ -1513,7 +1520,7 @@ function abrirDossie(cnes){
         <h2 style="margin-top:.3rem; color:#FFF">${esc(mt.nome)}</h2>
         <div class="meta">
           ${mt.grupos.map(g => `<span>${bolinha(g)}${esc(GRUPOS[g])}</span>`).join("")}
-          ${mt.acomp ? "" : `<span>unidade fora dos três grupos</span>`}
+          ${mt.acomp ? "" : `<span>${GRUPO_UNICO ? "unidade fora do grupo" : "unidade fora dos três grupos"}</span>`}
           <span>${esc(mt.municipio || "")}${mt.municipio ? " · " : ""}${esc(UF_NOME[mt.uf] || mt.uf)}</span>
           ${mt.oficial === false ? `<span class="anexo">anexo · fora da lista oficial de 21/11/2026</span>` : ""}
         </div>
@@ -1602,6 +1609,7 @@ function montarTrilho(){
 }
 
 montarCabecalho(); montarConsulta(); montarGrupo(); montarLocal(); montarMapa(); montarTrilho(); montarDossie();
+if(GRUPO_UNICO) document.querySelectorAll("[data-grupo-fixo]").forEach(el => { if(el.dataset.grupoFixo !== GRUPO_UNICO) el.style.display = "none"; });
 renderGrupo(); renderLocal();
 
 </script>

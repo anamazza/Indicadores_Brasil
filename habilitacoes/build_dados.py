@@ -167,7 +167,10 @@ def _lista_oficial():
     return saida
 
 
-def consolidar(verboso=True):
+def consolidar(verboso=True, grupo=None):
+    """grupo (29/11/2026, réplicas por grupo pedidas pela coordenação): com "ebserh" ou "qualineo", devolve os dados
+    de um painel só desse grupo: ficam como apoiadas apenas as unidades do grupo, e as dos outros grupos entram entre
+    as demais unidades do CNES, sem marca de grupo. Nesse modo nada é gravado em disco."""
     oficial = _lista_oficial()
     dados, cnes = {}, {}
     for p in PAINEIS:
@@ -204,6 +207,13 @@ def consolidar(verboso=True):
                 reg["grupos"] = _grupos(u)
             if reg.get("oficial") is None and u.get("oficial") is not None:
                 reg["oficial"] = u.get("oficial")
+    if grupo:
+        if grupo not in GRUPOS:
+            raise SystemExit(f"grupo desconhecido: {grupo}")
+        unidades = {c: reg for c, reg in unidades.items() if grupo in (reg.get("grupos") or [])}
+        for reg in unidades.values():
+            reg["grupos"] = [grupo]
+        verboso = False
     # ficha e habilitações: a cópia mais recente entre os três painéis
     fichas = {}
     for c in sorted({cod for reg in unidades.values() for cod in reg["codigos"]}):
@@ -304,6 +314,10 @@ def consolidar(verboso=True):
                       # None = código que não ocorre nas unidades apoiadas (os arquivos do DATASUS não trazem o campo)
                       "origem": ("P" if "P" in origens[co] else "N") if co in origens else None})
 
+    if grupo:                                            # réplica de um grupo: nenhuma marca dos outros grupos nas unidades
+        for reg in unidades.values():
+            reg["grupos"] = [grupo]
+            reg.pop("tipoApoio", None)
     lista = sorted(unidades.values(), key=lambda r: (r.get("uf") or "", r["nome"]))
     consulta = max(v for v in consultas.values() if v) if any(consultas.values()) else None
     DADOS = {
@@ -311,10 +325,10 @@ def consolidar(verboso=True):
         "consultaCnes": consulta,
         "consultasPorPainel": consultas,
         "listaOficial": "LISTA_MATERNIDADES_POR_GRUPO_21112026" if oficial else next((dados[p].get("listaOficial") for p in PAINEIS if dados[p].get("listaOficial")), None),
-        "listaOficialN": len(oficial) or None,
+        "listaOficialN": (len(lista) if grupo else len(oficial)) or None,
         "excluidas": EXCLUIR,
-        "unidadesPorPainel": {p: len(dados[p]["maternidades"]) for p in PAINEIS},
-        "grupos": GRUPOS,
+        "unidadesPorPainel": {p: (sum(1 for r in lista if p in r["paineis"]) if grupo else len(dados[p]["maternidades"])) for p in PAINEIS},
+        "grupos": {grupo: GRUPOS[grupo]} if grupo else GRUPOS,
         "tipos": tipos,
         "maternidades": lista,
     }
@@ -327,6 +341,8 @@ def consolidar(verboso=True):
             DADOS["leitosCatalogo"] = json.load(open(cat, encoding="utf-8"))
         DADOS["municipios"] = municipios_usados          # código -> [nome, região de saúde, macrorregião, lat e lon da sede]
         DADOS["demais"] = demais
+    if grupo:
+        return DADOS
     # cnes_dados.json consolidado (ficha completa, mesmo formato dos outros painéis)
     saida_cnes = {"_atualizado_em": consulta}
     for reg in lista:

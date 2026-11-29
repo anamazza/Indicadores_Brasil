@@ -405,9 +405,9 @@ table.dados tr.total td{font-weight:800; border-top:2px solid #1B5F51}
     <h1 style="margin-top:.6rem">Perfil e Estrutura das Maternidades</h1>
     <p class="sub">Rede de Atenção à Saúde Materna e Neonatal · habilitações registradas no CNES para todas as unidades com leitos obstétricos ou neonatais do SUS, com a identificação das unidades apoiadas nos três grupos: consulta individual com a ficha de cada unidade, habilitações por grupo e por local, e mapa por território.</p>
     <div class="hero-blocos" id="heroGrupos">
-      <span><i class="bolinha bola-apoiada"></i>Estratégicas</span>
-      <span><i class="bolinha bola-ebserh"></i>HU Brasil</span>
-      <span><i class="bolinha bola-qualineo"></i>QUALINEO 3</span>
+      <span data-grupo-fixo="apoiada"><i class="bolinha bola-apoiada"></i>Estratégicas</span>
+      <span data-grupo-fixo="ebserh"><i class="bolinha bola-ebserh"></i>HU Brasil</span>
+      <span data-grupo-fixo="qualineo"><i class="bolinha bola-qualineo"></i>QUALINEO 3</span>
     </div>
     <div class="hero-links" aria-label="Navegação">
       <a href="https://anamazza.github.io/Indicadores_Brasil/">← Página principal</a>
@@ -439,15 +439,15 @@ table.dados tr.total td{font-weight:800; border-top:2px solid #1B5F51}
     </div>
     <div class="grid-2">
       <div class="dossie-conjuntos">
-        <div class="dossie-conj">
+        <div class="dossie-conj" data-grupo-fixo="apoiada">
           <p class="rot-conj"><span class="bolinha bola-apoiada"></span>Estratégicas <b id="nApoiada"></b></p>
           <div class="mapa-controles"><select id="selUnidadeApoiada" style="min-width:340px; flex:1"></select><button class="chip chip-acao" data-sel="selUnidadeApoiada">Abrir ficha →</button></div>
         </div>
-        <div class="dossie-conj">
+        <div class="dossie-conj" data-grupo-fixo="ebserh">
           <p class="rot-conj"><span class="bolinha bola-ebserh"></span>HU Brasil <b id="nEbserh"></b></p>
           <div class="mapa-controles"><select id="selUnidadeEbserh" style="min-width:340px; flex:1"></select><button class="chip chip-acao" data-sel="selUnidadeEbserh">Abrir ficha →</button></div>
         </div>
-        <div class="dossie-conj">
+        <div class="dossie-conj" data-grupo-fixo="qualineo">
           <p class="rot-conj"><span class="bolinha bola-qualineo"></span>QUALINEO 3 <b id="nQualineo"></b></p>
           <div class="mapa-controles"><select id="selUnidadeQualineo" style="min-width:340px; flex:1"></select><button class="chip chip-acao" data-sel="selUnidadeQualineo">Abrir ficha →</button></div>
         </div>
@@ -582,9 +582,9 @@ table.dados tr.total td{font-weight:800; border-top:2px solid #1B5F51}
       <div class="acordeao-corpo">
         <p class="suave" style="margin-bottom:.55rem">Unidades do recorte acima (território, conjunto de unidades e habilitação). As unidades apoiadas aparecem nas coordenadas do cadastro CNES, com o nome ao lado. As demais são reunidas em um ponto cinza por município, na sede municipal: o ponto cresce com o número de unidades e, ao ser tocado, lista as unidades para abrir a ficha. Precisa de internet para o fundo (OpenStreetMap).</p>
         <p class="legenda-pontos">
-          <span class="item"><span class="bolinha bola-apoiada"></span>Estratégicas</span>
-          <span class="item"><span class="bolinha bola-ebserh"></span>HU Brasil</span>
-          <span class="item"><span class="bolinha bola-qualineo"></span>QUALINEO 3</span>
+          <span class="item" data-grupo-fixo="apoiada"><span class="bolinha bola-apoiada"></span>Estratégicas</span>
+          <span class="item" data-grupo-fixo="ebserh"><span class="bolinha bola-ebserh"></span>HU Brasil</span>
+          <span class="item" data-grupo-fixo="qualineo"><span class="bolinha bola-qualineo"></span>QUALINEO 3</span>
           <span class="item"><span class="bolinha bola-demais"></span>demais unidades, por município</span>
           <span class="item suave">unidade em mais de um grupo recebe a cor do primeiro nesta ordem</span>
         </p>

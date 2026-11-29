@@ -21,7 +21,11 @@ const DS = Object.fromEntries(TIPOS.map(t => [t.co, t.ds]));
 const ORIGEM = Object.fromEntries(TIPOS.map(t => [t.co, t.origem]));
 const GRUPOS = DADOS.grupos;                       // {apoiada, ebserh, qualineo} -> rótulo
 const GRUPO_CURTO = {apoiada: "Estratégicas", ebserh: "HU Brasil", qualineo: "QUALINEO 3"};
-const ORDEM_GRUPO = ["apoiada", "ebserh", "qualineo"];
+/* 29/11/2026 (coordenação): réplicas do painel com um só grupo (HU Brasil ou QUALINEO 3). A réplica define
+   GRUPO_PAINEL antes deste arquivo e traz como apoiadas só as unidades do grupo; as dos outros grupos entram entre
+   as demais unidades do CNES, sem marca de grupo. No painel completo a constante não existe e nada muda. */
+const GRUPO_UNICO = (typeof GRUPO_PAINEL === "string") ? GRUPO_PAINEL : null;
+const ORDEM_GRUPO = GRUPO_UNICO ? [GRUPO_UNICO] : ["apoiada", "ebserh", "qualineo"];
 const COR_GRUPO = {apoiada: {fundo: "#279261", borda: "#154A4B"}, ebserh: {fundo: "#2471A3", borda: "#103B5E"}, qualineo: {fundo: "#5FB0D9", borda: "#1B6B8F"}};
 const COR_DEMAIS = {fundo: "#9AA9B5", borda: "#5F7180"};
 const SEM_PRAZO = "99/9999";
@@ -113,7 +117,10 @@ const porUFNome = (a, b) => (a.uf || "").localeCompare(b.uf || "") || a.nome.loc
 const porAcompUFNome = (a, b) => (b.acomp - a.acomp) || porUFNome(a, b);
 
 /* recorte comum às seções: grupo de unidades, região, estado e tipo de leito SUS */
-const ESCOPOS = [
+const ESCOPOS = GRUPO_UNICO ? [
+  {id: "todas", rot: "Todas as unidades", longo: "todas as unidades com leitos obstétricos ou neonatais SUS"},
+  {id: "acomp", rot: GRUPO_CURTO[GRUPO_UNICO], longo: "unidades do grupo " + GRUPO_CURTO[GRUPO_UNICO]},
+] : [
   {id: "todas", rot: "Todas as unidades", longo: "todas as unidades com leitos obstétricos ou neonatais SUS"},
   {id: "acomp", rot: "Apoiadas", longo: "unidades apoiadas (os três grupos)"},
   {id: "apoiada", rot: "Estratégicas", longo: GRUPOS.apoiada},
@@ -830,7 +837,7 @@ function abrirDossie(cnes){
         <h2 style="margin-top:.3rem; color:#FFF">${esc(mt.nome)}</h2>
         <div class="meta">
           ${mt.grupos.map(g => `<span>${bolinha(g)}${esc(GRUPOS[g])}</span>`).join("")}
-          ${mt.acomp ? "" : `<span>unidade fora dos três grupos</span>`}
+          ${mt.acomp ? "" : `<span>${GRUPO_UNICO ? "unidade fora do grupo" : "unidade fora dos três grupos"}</span>`}
           <span>${esc(mt.municipio || "")}${mt.municipio ? " · " : ""}${esc(UF_NOME[mt.uf] || mt.uf)}</span>
           ${mt.oficial === false ? `<span class="anexo">anexo · fora da lista oficial de 21/11/2026</span>` : ""}
         </div>
@@ -919,4 +926,5 @@ function montarTrilho(){
 }
 
 montarCabecalho(); montarConsulta(); montarGrupo(); montarLocal(); montarMapa(); montarTrilho(); montarDossie();
+if(GRUPO_UNICO) document.querySelectorAll("[data-grupo-fixo]").forEach(el => { if(el.dataset.grupoFixo !== GRUPO_UNICO) el.style.display = "none"; });
 renderGrupo(); renderLocal();

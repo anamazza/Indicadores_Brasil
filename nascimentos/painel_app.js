@@ -666,7 +666,11 @@ const CONJUNTOS = {
   ebserh:     {rot:"HU Brasil",          fundo:"#2471A3", borda:"#103B5E"},
   qualineo:   {rot:"QUALINEO 3",      fundo:"#5FB0D9", borda:"#1B6B8F"},
 };
-const ORDEM_CONJ = ["apoiada", "ebserh", "qualineo"];
+/* 29/11/2026 (coordenação): réplicas do painel com um só grupo (HU Brasil ou QUALINEO 3). A réplica define
+   GRUPO_PAINEL antes deste arquivo e traz só as unidades do grupo; aqui some o que é dos outros grupos. No painel
+   completo a constante não existe e nada muda. */
+const GRUPO_UNICO = (typeof GRUPO_PAINEL === "string") ? GRUPO_PAINEL : null;
+const ORDEM_CONJ = GRUPO_UNICO ? [GRUPO_UNICO] : ["apoiada", "ebserh", "qualineo"];
 /* uma unidade pode pertencer a mais de um grupo (ex.: Estratégicas e QUALINEO 3). Nos seletores e botões de grupo
    ela aparece em todos os grupos a que pertence (21/11/2026), como já acontecia na média do grupo. O grupo
    principal, o primeiro desta ordem, define só a cor do ponto no mapa. */
@@ -1352,6 +1356,7 @@ window.addEventListener("popstate", () => { fecharDossie(false); fecharMetodo(fa
 /* NV do Brasil por ano: soma dos totais das 27 UFs (cada maternidade carrega o total da sua UF) */
 let _nvBrasil = null;
 function nvBrasilAno(a){
+  if(!_nvBrasil && DADOS.nvBrasil) _nvBrasil = DADOS.nvBrasil;   // réplica de um grupo: o total vem pronto, das 27 UFs
   if(!_nvBrasil){
     const porUF = {};
     MAT.forEach(m => { porUF[m.uf] = m.blocos.nv_territorio[4][1]; });
@@ -1447,7 +1452,7 @@ const CORES_COMP = ["#279261","#D68910","#2471A3","#C0392B"];
 const COR_MEDIA = "#5E716A";
 const MEDIA_ROT = {apoiada:"Estratégicas", ebserh:"HU Brasil", qualineo:"QUALINEO 3"};
 let anoComp = ULT;
-let grupoComp = "apoiada";   // grupo escolhido no filtro do comparador — só se compara dentro dele
+let grupoComp = GRUPO_UNICO || "apoiada";   // grupo escolhido no filtro do comparador — só se compara dentro dele
 /* média do grupo: pseudo-coluna "media:<grupo>" — a unidade é comparada com o próprio grupo */
 function unidadesDoGrupo(g){ return MAT.filter(m => (m.conjuntos || ["apoiada"]).includes(g)); }
 function entradaComp(c){
@@ -1991,6 +1996,11 @@ function inicia(){
   });
 
   // perfil da unidade — um seletor por conjunto + página sobreposta
+  if(GRUPO_UNICO){      // réplica de um só grupo: esconde o que é dos outros grupos e a escolha de grupo do comparador
+    document.querySelectorAll("[data-grupo]").forEach(el => { if(el.dataset.grupo !== GRUPO_UNICO) el.style.display = "none"; });
+    const segG = document.getElementById("segGrupoComp");
+    if(segG) segG.style.display = "none";
+  }
   const sU = document.getElementById("selUnidade");
   opcaoUnidades(sU, "apoiada");
   sU.value = estado.cnes;
