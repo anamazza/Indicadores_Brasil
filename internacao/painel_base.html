@@ -400,6 +400,11 @@ footer a{color:var(--verde-lima)}
 }
 @media (max-width: 900px){
   .hero-grid,.mapa-grid,.grid-2,.grid-3,.dossie-cards{grid-template-columns:1fr}
+  /* 29/11/2026: no celular os seletores não passam da largura da tela (a largura mínima fixa e os nomes longos das
+     unidades alargavam a página inteira, que abria reduzida) */
+  select{max-width:100%; min-width:0 !important}
+  .mapa-controles > select{flex:1 1 100%; width:100%}
+  .pd-topo-linha > div{min-width:0; max-width:100%}             /* barra do topo do perfil da unidade */
   .dossie-topo{grid-template-columns:1fr}
   .kpis-topo .k{text-align:left}
   #mapaLeaflet{height:440px}
