@@ -2,7 +2,7 @@
    Permite instalar o site como aplicativo (PWA) e guarda uma cópia das páginas já visitadas para abrir sem internet.
    Estratégia: rede primeiro (os painéis são atualizados com frequência); se a rede falhar, usa a cópia guardada.
    Só o próprio site é guardado; os mapas de fundo (CDN) sempre vêm da rede. */
-const VERSAO = "2026-10-29";
+const VERSAO = "2026-11-29";
 const CACHE = "indicadores-brasil-" + VERSAO;
 const BASE = "/Indicadores_Brasil/";
 const PRECACHE = [BASE, BASE + "manifest.webmanifest", BASE + "icons/maos-192.png", BASE + "icons/maos-512.png"];
@@ -24,8 +24,12 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;            // CDN dos mapas: sempre rede
+  /* 29/11/2026: ao abrir uma página, o navegador confere com o servidor se ela mudou ("no-cache" = revalidar), em vez
+     de usar por até 10 minutos a cópia que ele mesmo guarda. Sem isso, o aplicativo instalado continuava mostrando a
+     versão anterior logo depois de uma publicação. Se a página não mudou, o servidor só confirma e nada é baixado. */
+  const pagina = req.mode === "navigate";
   e.respondWith(
-    fetch(req)
+    fetch(req, pagina ? {cache: "no-cache"} : undefined)
       .then((resp) => {
         if (resp && resp.ok) {
           const copia = resp.clone();
