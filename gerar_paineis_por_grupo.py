@@ -219,6 +219,14 @@ def pagina_principal(g):
     h1 = "<h1>Atenção Obstétrica e Neonatal e de Gestão das Maternidades Apoiadas pelo IFF</h1>"
     html = titulo_com_logo(html, h1, f"<h1>{g['titulo']}</h1>", g, onde)
     html = troca(html, "indicadores das maternidades dos grupos Estratégicas, HU Brasil e QUALINEO 3", f"indicadores das maternidades do grupo {g['nome']}", onde, 1, 1)
+    # 30/11/2026 (Ana): nas páginas dos grupos o texto não cita a metodologia, que está desabilitada nos painéis desde
+    # 23/11. Na página principal do painel geral o texto fica como está (pedido: só nos dois endereços dos grupos).
+    html = troca(html, "com perfil por unidade, mapas, comparadores e metodologia, e as habilitações",
+                 "com perfil por unidade, mapas e comparadores, e as habilitações", onde, 1, 1)
+    html = troca(html, "2026, comparador entre unidades e entre anos, e metodologia com a fonte oficial e o cálculo de cada indicador.",
+                 "2026, e comparador entre unidades e entre anos.", onde, 1, 1)
+    if re.search(r"[Mm]etodolog", re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)):
+        raise SystemExit(f"ERRO ({onde}): sobrou menção à metodologia no texto da página")
     # 30/11/2026 (coordenação): cada réplica é enviada só ao seu grupo, em endereço próprio (GRUPOS[...]["site"]), e
     # não pode levar ao painel geral. Saiu o botão "Voltar ao painel geral", que tinha entrado em 29/11.
     # a réplica não é aplicativo instalável: sem manifesto e sem service worker (o do painel completo tem outro escopo)
