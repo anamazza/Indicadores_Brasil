@@ -1,15 +1,15 @@
 {
  "grupo": "qualineo",
  "nome": "QUALINEO 3",
- "geradoEm": "2026-11-29",
+ "geradoEm": "2026-11-30",
  "unidades": 92,
  "origem": {
-  "index.html": "923a833c5ee1fe0486a3e39182c94cb401efbf08",
+  "index.html": "5e57c6a7c6a62a16f3fafa18f892fd3cb9af2d9e",
   "nascimentos/index.html": "345d73f111720d5127af41f2fbf150dd86972345",
   "internacao/index.html": "6234efa8c2af61a831c138a6838a49ca0d839460",
   "mortalidade/index.html": "30addaedd207483737d2b840d932ccd06905327a",
   "habilitacoes/index.html": "d2a902eae1400220430926542881708b88146911",
   "habilitacoes/universo_cnes.json": "f433a90751b9e18c3e2fde50138f893384c12ec8",
-  "gerar_paineis_por_grupo.py": "4fdc1151906039abae72d0dd12698d0f5ebf8777"
+  "gerar_paineis_por_grupo.py": "209a76ae02bda3750150ee9ea82b605d24f000df"
  }
 }

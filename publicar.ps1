@@ -87,6 +87,12 @@ if ($PullRequest) {
     git commit -m $Mensagem
     git push
     if ($LASTEXITCODE -ne 0) { Falha "push falhou" }
+    # replicas por grupo: cada uma tem endereco proprio, em outro repositorio, que copia a pasta daqui
+    # (fluxo "Atualizar painel" de la). Sem este acionamento, a copia so acontece na rodada diaria.
+    foreach ($r in @("anamazza/Indicadores_HU_Brasil", "anamazza/Indicadores_QUALINEO_3")) {
+        gh workflow run atualizar.yml -R $r
+        if ($LASTEXITCODE -ne 0) { Write-Host "Aviso: nao foi possivel acionar a atualizacao de $r (ela roda sozinha uma vez por dia)." -ForegroundColor Yellow }
+    }
     Write-Host ""
     Write-Host "Publicado. O Actions verifica e o GitHub Pages atualiza o site em 1 ou 2 minutos:" -ForegroundColor Green
     Write-Host "  https://anamazza.github.io/Indicadores_Brasil/"

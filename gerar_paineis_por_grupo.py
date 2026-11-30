@@ -37,10 +37,14 @@ SAIDA = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else REPO
 BASE_URL = "https://anamazza.github.io/Indicadores_Brasil/"
 PROJETO = "Qualificação do Modelo de Gestão em Maternidades Estratégicas na Rede de Atenção à Saúde Materna e Neonatal"
 
+# "site": endereço próprio de cada réplica, que é o que se envia ao grupo (30/11/2026). É um repositório à parte, que
+# copia a pasta da réplica deste repositório (fluxo "Atualizar painel" de lá, uma vez por dia ou sob comando).
 GRUPOS = {
     "ebserh":   {"pasta": "hu-brasil",  "nome": "HU Brasil",  "logo": "hu_brasil.png",
+                 "site": "https://anamazza.github.io/Indicadores_HU_Brasil/", "repo": "anamazza/Indicadores_HU_Brasil",
                  "titulo": "Atenção Obstétrica, Neonatal e Gestão das Maternidades HU Brasil"},
     "qualineo": {"pasta": "qualineo-3", "nome": "QUALINEO 3", "logo": "qualineo.png",
+                 "site": "https://anamazza.github.io/Indicadores_QUALINEO_3/", "repo": "anamazza/Indicadores_QUALINEO_3",
                  "titulo": "Atenção Obstétrica, Neonatal e Gestão das Maternidades QUALINEO 3"},
 }
 PAINEIS = ["nascimentos", "internacao", "mortalidade"]
@@ -52,11 +56,6 @@ CSS_LOGO = """
 .titulo-com-logo h1{margin:0 !important}
 .logo-grupo{width:78px; height:78px; flex:0 0 auto; border-radius:14px; object-fit:cover; box-shadow:0 2px 10px rgba(0,0,0,.28)}
 @media (max-width:640px){ .titulo-com-logo{gap:.7rem} .logo-grupo{width:54px; height:54px; border-radius:10px} }
-/* página principal da réplica: botão de volta ao painel geral (mesmo desenho do botão "Página principal" dos painéis) */
-.voltar-geral{display:flex; width:fit-content; align-items:center; gap:.4rem; margin-top:1.2rem; text-decoration:none;
-  background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.35); color:#FFF;
-  border-radius:999px; padding:.42rem 1rem; font-size:.86rem; font-weight:800; transition:background .15s}
-.voltar-geral:hover{background:rgba(255,255,255,.24)}
 </style>
 """
 
@@ -220,10 +219,8 @@ def pagina_principal(g):
     h1 = "<h1>Atenção Obstétrica e Neonatal e de Gestão das Maternidades Apoiadas pelo IFF</h1>"
     html = titulo_com_logo(html, h1, f"<h1>{g['titulo']}</h1>", g, onde)
     html = troca(html, "indicadores das maternidades dos grupos Estratégicas, HU Brasil e QUALINEO 3", f"indicadores das maternidades do grupo {g['nome']}", onde, 1, 1)
-    # 29/11/2026 (Ana): botão para voltar ao painel geral, logo abaixo do texto de apresentação. O endereço é
-    # relativo (a pasta da réplica fica dentro do painel geral)
-    html = troca(html, '\n  <div class="boas-vindas" id="boasVindas"',
-                 '\n  <a class="voltar-geral" href="../">← Voltar ao painel geral</a>\n\n  <div class="boas-vindas" id="boasVindas"', onde, 1, 1)
+    # 30/11/2026 (coordenação): cada réplica é enviada só ao seu grupo, em endereço próprio (GRUPOS[...]["site"]), e
+    # não pode levar ao painel geral. Saiu o botão "Voltar ao painel geral", que tinha entrado em 29/11.
     # a réplica não é aplicativo instalável: sem manifesto e sem service worker (o do painel completo tem outro escopo)
     html, n1 = re.subn(r'<link rel="manifest"[^>]*>\s*', "", html)
     html, n2 = re.subn(r'navigator\.serviceWorker\.register\("sw\.js"\)\.catch\(function\(\)\{\}\);', "", html)
@@ -289,6 +286,10 @@ def confere(grupo, g, completos, por_painel, estrutura):
         t = le(os.path.join(SAIDA, g["pasta"], arq))
         if "anamazza.github.io/Indicadores_Brasil" in t:
             problemas.append(f"{arq}: endereço do painel completo")
+        # nenhuma página da réplica pode apontar para fora da própria pasta (acima dela fica o painel geral)
+        sobe = 'href="../"' if arq == "index.html" else 'href="../../'
+        if sobe in t or 'href="/' in t:
+            problemas.append(f"{arq}: link para fora da réplica")
     if problemas:
         raise SystemExit(f"ERRO na réplica {g['pasta']}:\n  " + "\n  ".join(problemas[:20]))
     return n["nascimentos"], len(dados["demais"])

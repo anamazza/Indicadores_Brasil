@@ -285,7 +285,8 @@ for rel in [os.path.join(p, a) for p in PAINEIS for a in ("painel_app.js", "pain
     except Exception as e:
         falha(f"{rel}: não foi possível ler ({e})"); continue
     achados += [f"{rel}: {r}" for r in ROTULOS_ANTIGOS if r in txt]
-    if re.search(r"QUALINEO(?! 3)", txt): achados.append(f"{rel}: QUALINEO sem o 3")
+    # "QUALINEO_3" é o endereço próprio da réplica do grupo (Indicadores_QUALINEO_3), não um rótulo
+    if re.search(r"QUALINEO(?![ _]3)", txt): achados.append(f"{rel}: QUALINEO sem o 3")
     for g in ("Estratégicas", "HU Brasil", "QUALINEO 3"):
         if g not in txt and not (rel == "pagina_inicial.html" and g == "Estratégicas" and False): achados.append(f"{rel}: sem o grupo {g}")
 for p in PAINEIS:
