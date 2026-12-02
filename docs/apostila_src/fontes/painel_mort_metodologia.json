@@ -177,17 +177,6 @@
    "alias": null
   },
   {
-   "id": "f1500",
-   "rot": "% de óbitos fetais com peso <1500 g",
-   "eixo": "fetal",
-   "sentido": "neutro",
-   "meta": null,
-   "unidade": null,
-   "fonte": "SIM-DOFET",
-   "desc": "Entre os óbitos fetais com peso informado, proporção com menos de 1500 g.",
-   "alias": null
-  },
-  {
    "id": "f2500",
    "rot": "% de óbitos fetais com peso ≥2500 g",
    "eixo": "fetal",
@@ -243,25 +232,25 @@
    "alias": null
   },
   {
-   "id": "p1500",
-   "rot": "% de óbitos perinatais com peso <1500 g",
-   "eixo": "perinatal",
-   "sentido": "neutro",
-   "meta": null,
-   "unidade": null,
-   "fonte": "SIM-DOFET e SIM-DO",
-   "desc": "Entre os óbitos perinatais com peso informado, proporção com menos de 1500 g.",
-   "alias": null
-  },
-  {
-   "id": "phip",
-   "rot": "% de óbitos perinatais por hipóxia/asfixia e transtornos respiratórios",
+   "id": "p2500",
+   "rot": "% de óbitos perinatais com peso ≥2500 g",
    "eixo": "perinatal",
    "sentido": "menor",
    "meta": null,
    "unidade": null,
    "fonte": "SIM-DOFET e SIM-DO",
-   "desc": "Entre os óbitos perinatais, proporção por hipóxia/asfixia e transtornos respiratórios (P10 a P15, P20, P21, P24, P28).",
+   "desc": "Entre os óbitos perinatais com peso informado, proporção com 2500 g ou mais.",
+   "alias": null
+  },
+  {
+   "id": "pfat",
+   "rot": "% de óbitos perinatais por fatores maternos",
+   "eixo": "perinatal",
+   "sentido": "neutro",
+   "meta": null,
+   "unidade": null,
+   "fonte": "SIM-DOFET e SIM-DO",
+   "desc": "Entre os óbitos perinatais, proporção de fetos e recém-nascidos afetados por fatores maternos, placenta, cordão e membranas (P00 a P04).",
    "alias": null
   },
   {
@@ -331,17 +320,6 @@
    "alias": null
   },
   {
-   "id": "n1500",
-   "rot": "% de óbitos neonatais com peso <1500 g",
-   "eixo": "neonatal",
-   "sentido": "neutro",
-   "meta": null,
-   "unidade": null,
-   "fonte": "SIM-DO",
-   "desc": "Entre os óbitos neonatais com peso informado, proporção com menos de 1500 g.",
-   "alias": null
-  },
-  {
    "id": "n2500",
    "rot": "% de óbitos neonatais com peso ≥2500 g",
    "eixo": "neonatal",
@@ -394,17 +372,6 @@
    "unidade": null,
    "fonte": "SIM-DO",
    "desc": "Entre os óbitos neonatais, proporção por causas reduzíveis por adequada atenção ao recém-nascido (LBE).",
-   "alias": null
-  },
-  {
-   "id": "nmal",
-   "rot": "% de óbitos neonatais por causas mal definidas",
-   "eixo": "neonatal",
-   "sentido": "menor",
-   "meta": null,
-   "unidade": null,
-   "fonte": "SIM-DO",
-   "desc": "Entre os óbitos neonatais, proporção com causa básica mal definida (R00 a R99, P95) — qualidade da investigação do óbito.",
    "alias": null
   },
   {
@@ -480,11 +447,6 @@
    "d": "Óbitos fetais com momento informado (exclui ignorado).",
    "obs": null
   },
-  "f1500": {
-   "n": "Óbitos fetais com peso de 100 a 1499 g.",
-   "d": "Óbitos fetais com peso informado (100 a 8.000 g).",
-   "obs": null
-  },
   "f2500": {
    "n": "Óbitos fetais com peso de 2500 g ou mais.",
    "d": "Óbitos fetais com peso informado (100 a 8.000 g).",
@@ -510,13 +472,13 @@
    "d": "Total de óbitos perinatais.",
    "obs": null
   },
-  "p1500": {
-   "n": "Óbitos perinatais com peso de 100 a 1499 g.",
+  "p2500": {
+   "n": "Óbitos perinatais com peso de 2500 g ou mais.",
    "d": "Óbitos perinatais com peso informado.",
    "obs": null
   },
-  "phip": {
-   "n": "Óbitos perinatais com causa básica P10-P15, P20, P21, P24, P28.",
+  "pfat": {
+   "n": "Óbitos perinatais com causa básica P00-P04 (feto e recém-nascido afetados por fatores maternos, placenta, cordão e membranas).",
    "d": "Total de óbitos perinatais.",
    "obs": null
   },
@@ -550,11 +512,6 @@
    "d": "Total de óbitos neonatais.",
    "obs": null
   },
-  "n1500": {
-   "n": "Óbitos neonatais com peso de 100 a 1499 g.",
-   "d": "Óbitos neonatais com peso informado.",
-   "obs": null
-  },
   "n2500": {
    "n": "Óbitos neonatais com peso de 2500 g ou mais.",
    "d": "Óbitos neonatais com peso informado.",
@@ -577,11 +534,6 @@
   },
   "nrn": {
    "n": "Óbitos neonatais reduzíveis por atenção ao recém-nascido: P22.1, P22.8, P22.9, P23, P25, P27, P28, P35.1, P35.2, P35.4-P35.9, P36-P39, P50, P51, P53, P54, P58-P61, P70-P76, P78, P80-P83, P90-P94, P96.0-P96.8.",
-   "d": "Total de óbitos neonatais.",
-   "obs": null
-  },
-  "nmal": {
-   "n": "Óbitos neonatais com causa básica R00-R99 ou P95.",
    "d": "Total de óbitos neonatais.",
    "obs": null
   },
@@ -615,7 +567,7 @@
   },
   {
    "rot": "Agregado do grupo (comparador)",
-   "desc": "Coluna de referência do comparador de unidades: a maternidade é comparada com o conjunto do seu grupo (Estratégicas, HU Brasil ou QUALINEO 3). Unidades que pertencem a mais de um grupo contam em todos os grupos a que pertencem. O agregado não participa do destaque de menor valor.",
+   "desc": "Coluna de referência do comparador, entre unidades e no modo mesma unidade entre anos: a maternidade é comparada com o conjunto do seu grupo (Estratégicas, HU Brasil ou QUALINEO 3). Unidades que pertencem a mais de um grupo contam em todos os grupos a que pertencem. O agregado não participa do destaque de menor valor.",
    "n": "Soma dos numeradores do indicador nas unidades do grupo com dado no ano (nos números absolutos, média por unidade).",
    "d": "Soma dos denominadores correspondentes nas mesmas unidades — a mesma regra de agregação usada nos mapas e no painel lateral.",
    "fonte": "Ministério da Saúde - SIM e SINASC, "
@@ -631,7 +583,7 @@
  "fontes": [
   [
    "SIM · declarações de óbito (DO)",
-   "Sistema de Informações sobre Mortalidade, Ministério da Saúde. Arquivos DO<UF><ano>.dbc de todas as 27 UFs (2019 a 2023 definitivos; 2024 e 2025 preliminares, extração de 10 e 11/09/2026 — as unidades acrescentadas em 23/09/2026, de MA, CE e SP, foram extraídas nessa data, com as mesmas regras; na mesma data, o Hospital Santa Marcelina/SP e o Hospital da Mulher do Recife/PE tiveram os óbitos neonatais de residentes em outras UFs incorporados). Os óbitos são atribuídos ao estabelecimento onde ocorreram (CODESTAB) e ao ano da data do óbito. Base dos óbitos maternos, neonatais e do componente neonatal precoce da mortalidade perinatal."
+   "Sistema de Informações sobre Mortalidade, Ministério da Saúde. Arquivos DO<UF><ano>.dbc de todas as 27 UFs (2019 a 2024 definitivos; 2025 preliminar, extração de 10 e 11/09/2026 — as unidades acrescentadas em 23/09/2026, de MA, CE e SP, foram extraídas nessa data, com as mesmas regras; na mesma data, o Hospital Santa Marcelina/SP e o Hospital da Mulher do Recife/PE tiveram os óbitos neonatais de residentes em outras UFs incorporados). Os óbitos são atribuídos ao estabelecimento onde ocorreram (CODESTAB) e ao ano da data do óbito. Base dos óbitos maternos, neonatais e do componente neonatal precoce da mortalidade perinatal."
   ],
   [
    "SIM · declarações de óbito fetal (DOFET)",
@@ -639,15 +591,15 @@
   ],
   [
    "SINASC",
-   "Sistema de Informações sobre Nascidos Vivos. Nascidos vivos ocorridos em cada unidade (CODESTAB) por ano de nascimento: denominador da razão de mortalidade materna e das taxas neonatais e, somado aos óbitos fetais, das taxas fetal e perinatal."
+   "Sistema de Informações sobre Nascidos Vivos. Nascidos vivos ocorridos em cada unidade (CODESTAB) por ano de nascimento: denominador da razão de mortalidade materna e das taxas neonatais e, somado aos óbitos fetais, das taxas fetal e perinatal. Desde 14/11/2026 são os mesmos nascidos vivos do Painel de Nascimentos, contados nos microdados nacionais do SINASC (OpenDataSUS) por estabelecimento de ocorrência, o que inclui os nascimentos de mães residentes em outros estados."
   ],
   [
    "CNES",
-   "Cadastro Nacional dos Estabelecimentos de Saúde. A ficha de cadastro vem da API oficial de Dados Abertos do Ministério da Saúde e as habilitações ativas do serviço do próprio site do CNES; coordenadas geográficas georreferenciadas a partir do cadastro."
+   "Cadastro Nacional dos Estabelecimentos de Saúde: código de identificação de cada unidade e coordenadas geográficas georreferenciadas a partir do cadastro. A ficha de cadastro e as habilitações das unidades estão no Painel de Perfil e Estrutura."
   ],
   [
    "Lista de maternidades",
-   "LISTA MATERNIDADES POR GRUPO de 09/09/2026 (coordenação): 115 unidades classificadas como Estratégicas, HU Brasil e/ou QUALINEO 3. O painel inclui ainda, como anexo, o Hospital do Rocio (PR) e a Unidade Hospitalar de Iauaretê (AM)."
+   "LISTA MATERNIDADES POR GRUPO de 21/11/2026 (coordenação), com as unidades classificadas nos grupos Estratégicas, HU Brasil e/ou QUALINEO 3. O painel traz as 120 unidades dessa lista, as mesmas dos painéis de Nascimentos, de Internação e de Perfil e Estrutura."
   ],
   [
    "Malhas territoriais",

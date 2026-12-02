@@ -57,8 +57,8 @@
   },
   {
    "id": "ces",
-   "rot": "% de cesárea",
-   "eixo": "parto",
+   "rot": "% de cesariana",
+   "eixo": "robson",
    "sentido": "menor",
    "meta": null,
    "unidade": null,
@@ -69,12 +69,12 @@
   {
    "id": "enf",
    "rot": "% de parto vaginal assistido por enfermeira ou obstetriz",
-   "eixo": "parto",
+   "eixo": "robson",
    "sentido": "maior",
-   "meta": "50",
+   "meta": null,
    "unidade": null,
    "fonte": null,
-   "desc": "Entre os partos vaginais, proporção assistida por enfermeira obstétrica ou obstetriz. Meta institucional ≥50%.",
+   "desc": "Entre os partos vaginais, proporção assistida por enfermeira obstétrica ou obstetriz.",
    "alias": null
   },
   {
@@ -123,7 +123,7 @@
   },
   {
    "id": "rg1",
-   "rot": "Taxa de cesárea no grupo 1 de Robson",
+   "rot": "Taxa de cesariana no grupo 1 de Robson",
    "eixo": "robson",
    "sentido": "menor",
    "meta": "10",
@@ -134,46 +134,46 @@
   },
   {
    "id": "rg2",
-   "rot": "Taxa de cesárea no grupo 2 de Robson",
+   "rot": "Taxa de cesariana no grupo 2 de Robson",
    "eixo": "robson",
    "sentido": "menor",
    "meta": "35",
    "unidade": null,
    "fonte": null,
-   "desc": "Nulíparas, feto único cefálico, ≥37 semanas, parto induzido ou cesárea antes do trabalho de parto. Meta ≤35%.",
+   "desc": "Nulíparas, feto único cefálico, ≥37 semanas, parto induzido ou cesariana antes do trabalho de parto. Meta ≤35%.",
    "alias": null
   },
   {
    "id": "rg3",
-   "rot": "Taxa de cesárea no grupo 3 de Robson",
+   "rot": "Taxa de cesariana no grupo 3 de Robson",
    "eixo": "robson",
    "sentido": "menor",
    "meta": "3",
    "unidade": null,
    "fonte": null,
-   "desc": "Multíparas sem cesárea anterior, feto único cefálico, ≥37 semanas, trabalho de parto espontâneo. Meta ≤3%.",
+   "desc": "Multíparas sem cesariana anterior, feto único cefálico, ≥37 semanas, trabalho de parto espontâneo. Meta ≤3%.",
    "alias": null
   },
   {
    "id": "rg4",
-   "rot": "Taxa de cesárea no grupo 4 de Robson",
+   "rot": "Taxa de cesariana no grupo 4 de Robson",
    "eixo": "robson",
    "sentido": "menor",
    "meta": "15",
    "unidade": null,
    "fonte": null,
-   "desc": "Multíparas sem cesárea anterior, feto único cefálico, ≥37 semanas, parto induzido ou cesárea antes do trabalho de parto. Meta ≤15%.",
+   "desc": "Multíparas sem cesariana anterior, feto único cefálico, ≥37 semanas, parto induzido ou cesariana antes do trabalho de parto. Meta ≤15%.",
    "alias": null
   },
   {
    "id": "rg5",
-   "rot": "Taxa de cesárea no grupo 5 de Robson",
+   "rot": "Taxa de cesariana no grupo 5 de Robson",
    "eixo": "robson",
    "sentido": "menor",
    "meta": null,
    "unidade": null,
    "fonte": null,
-   "desc": "Multíparas com pelo menos uma cesárea anterior, feto único cefálico, ≥37 semanas.",
+   "desc": "Multíparas com pelo menos uma cesariana anterior, feto único cefálico, ≥37 semanas.",
    "alias": null
   }
  ],
@@ -201,7 +201,7 @@
   "tri1": {
    "n": "Nascidos vivos com pré-natal iniciado no primeiro trimestre.",
    "d": "Nascidos vivos com ao menos uma consulta de pré-natal, excluídos os registros com trimestre ignorado.",
-   "obs": "Atenção: a linha \"% Primeiro Trimestre\" da tabela do perfil da unidade segue a apresentação e usa denominador diferente (inclui os ignorados) — veja a ficha própria abaixo."
+   "obs": "Atenção: o percentual da linha \"Primeiro Trimestre\" na tabela do perfil da unidade segue a apresentação e usa denominador diferente (inclui os ignorados) — veja a ficha própria abaixo."
   },
   "ces": {
    "n": "Partos cesáreos.",
@@ -275,9 +275,16 @@
    "fonte": "Ministério da Saúde - SINASC, "
   },
   {
-   "rot": "% Primeiro Trimestre (tabela de trimestre do perfil da unidade)",
-   "desc": "Linha percentual da tabela de trimestre de início de pré-natal, no formato da apresentação.",
-   "n": "Nascidos vivos com pré-natal iniciado no primeiro trimestre.",
+   "rot": "Percentuais das tabelas de distribuição do perfil da unidade (número de consultas, peso ao nascer, idade gestacional, via de nascimento, assistência ao parto vaginal, Apgar e grupos de Robson)",
+   "desc": "Em cada célula dessas tabelas aparecem o número absoluto e, abaixo, o percentual da categoria.",
+   "n": "Nascidos vivos da categoria (na assistência ao parto vaginal, partos vaginais da categoria).",
+   "d": "A mesma base do indicador correspondente: nascidos vivos com a informação preenchida, sem as linhas de informação ignorada ou não informada, que aparecem só com o número. Em peso ao nascer e nos grupos de Robson a base é o total de nascidos vivos.",
+   "fonte": "Ministério da Saúde - SINASC, "
+  },
+  {
+   "rot": "Percentuais da tabela de trimestre de início do pré-natal (perfil da unidade)",
+   "desc": "Percentual de cada linha da tabela de trimestre de início do pré-natal, com a base usada na apresentação.",
+   "n": "Nascidos vivos de cada linha da tabela (primeiro, segundo ou terceiro trimestre, ou ignorado).",
    "d": "Total de nascidos vivos com ao menos uma consulta, incluindo os registros com trimestre ignorado (por isso pode diferir do indicador \"% com pré-natal iniciado no 1º trimestre\" dos mapas, que exclui os ignorados).",
    "fonte": "Ministério da Saúde - SINASC, "
   },
@@ -297,7 +304,7 @@
   },
   {
    "rot": "Média do grupo (comparador)",
-   "desc": "Coluna de referência do comparador de unidades: a maternidade é comparada com a média do seu próprio grupo — Estratégicas, HU Brasil ou QUALINEO 3. Nos indicadores percentuais a média é a taxa agregada do grupo (soma dos numeradores dividida pela soma dos denominadores de todas as unidades do grupo, com as mesmas exclusões de ignorados de cada indicador), a mesma regra de agregação usada nos mapas e no panorama; nos grupos de Robson, a taxa agregada é ponderada pelo número de partos de cada unidade no grupo. No volume de nascidos vivos, mostra-se a média por unidade (total do grupo dividido pelo número de unidades com dado no ano). Unidades que pertencem a mais de um grupo contam na média de todos os grupos a que pertencem. A média do grupo não participa do destaque de melhor posição.",
+   "desc": "Coluna de referência do comparador, entre unidades e no modo mesma unidade entre anos: a maternidade é comparada com a média do seu próprio grupo — Estratégicas, HU Brasil ou QUALINEO 3, conforme a lista de maternidades por grupo de 21/11/2026. Unidades que pertencem a mais de um grupo contam em todos os grupos a que pertencem. Nos indicadores percentuais a média é a taxa agregada do grupo (soma dos numeradores dividida pela soma dos denominadores de todas as unidades do grupo, com as mesmas exclusões de ignorados de cada indicador), a mesma regra de agregação usada nos mapas e no panorama; nos grupos de Robson, a taxa agregada é ponderada pelo número de partos de cada unidade no grupo. No volume de nascidos vivos, mostra-se a média por unidade (total do grupo dividido pelo número de unidades com dado no ano). Unidades que pertencem a mais de um grupo contam na média de todos os grupos a que pertencem. A média do grupo não participa do destaque de melhor posição.",
    "n": "Soma dos numeradores do indicador nas unidades do grupo com dado no ano.",
    "d": "Soma dos denominadores correspondentes nas mesmas unidades.",
    "fonte": "Ministério da Saúde - SINASC, "
@@ -310,11 +317,15 @@
   ],
   [
    "CNES",
-   "Cadastro Nacional dos Estabelecimentos de Saúde do Brasil. A ficha de cadastro vem da API oficial de Dados Abertos do Ministério da Saúde e as habilitações ativas do serviço do próprio site do CNES, com atualização automática semestral (1º de junho e 1º de dezembro)."
+   "Cadastro Nacional dos Estabelecimentos de Saúde do Brasil: código de identificação de cada unidade. A ficha de cadastro e as habilitações das unidades estão no Painel de Perfil e Estrutura."
   ],
   [
-   "SIH/AIH",
-   "Sistema de Informações Hospitalares do SUS. Origem do volume anual de partos por estabelecimento e dos pontos de contexto do mapa de unidades (estabelecimentos com 480 ou mais partos/ano, produção de 2025)."
+   "Lista de maternidades",
+   "LISTA MATERNIDADES POR GRUPO de 21/11/2026 (coordenação), com as unidades classificadas nos grupos Estratégicas, HU Brasil e/ou QUALINEO 3. O painel traz as 120 unidades dessa lista, as mesmas dos painéis de Internação, de Mortalidade e de Perfil e Estrutura. O Hospital das Clínicas da FAMEMA (Marília/SP) é um complexo com dois códigos CNES (2025507 e 2025523): os nascidos vivos dos dois códigos são somados."
+  ],
+  [
+   "Totais do território",
+   "Nas tabelas do perfil da unidade, os totais de município, região de saúde, macrorregião e UF vêm dos microdados do SINASC (OpenDataSUS), com a regionalização vigente em junho de 2026, a mesma das malhas do painel. Unidades do mesmo território exibem o mesmo total."
   ],
   [
    "Malhas territoriais",
