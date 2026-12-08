@@ -366,6 +366,11 @@ table.dados.tab-npct th.par{border-right:1px solid rgba(255,255,255,.35)}
 table.comp{border-collapse:collapse; width:100%; font-size:.86rem}
 table.comp th,table.comp td{padding:.5rem .65rem; text-align:right; border-bottom:1px solid var(--borda)}
 table.comp th{position:sticky; top:0; background:var(--branco)}
+/* 08/12/2026 (coordenação): o nome da unidade aparece inteiro no cabeçalho da coluna, em mais de uma linha se preciso */
+table.comp thead th{white-space:normal; vertical-align:bottom; line-height:1.25; min-width:8.5rem}
+table.comp thead th:first-child{min-width:0}
+.comp-topo{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; justify-content:space-between; margin-bottom:1rem}
+.so-impr-comp{display:none}
 table.comp td:first-child,table.comp th:first-child{text-align:left; font-weight:600}
 table.comp tr.grupo td{background:var(--mint); font-weight:800; color:var(--verde-esmeralda); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase}
 table.comp .melhor{background:#E4F3E8; font-weight:800; border-radius:6px}
@@ -417,6 +422,21 @@ footer a{color:var(--verde-lima)}
   .pagina-dossie{position:static !important; overflow:visible !important; background:#FFF}
   .pd-topo{display:none !important}
   .card{break-inside:avoid; box-shadow:none}
+  /* relatório do comparativo (08/12/2026): só a seção do comparador, em folha deitada */
+  @page comparador{size:A4 landscape; margin:10mm}
+  body.imprime-comp > *:not(#secComparar){display:none !important}
+  body.imprime-comp #secComparar{page:comparador; padding:0 !important; background:#FFF}
+  body.imprime-comp .so-impr-comp{display:block; font-size:.74rem; color:#4E6A5C; margin:0 0 .5rem}
+  body.imprime-comp #secComparar .sec-head p:not(.eyebrow), body.imprime-comp .comp-topo, body.imprime-comp #segGrupoComp, body.imprime-comp .comp-sel{display:none !important}
+  body.imprime-comp .comp-grid, body.imprime-comp .tab-wrap{overflow:visible !important}
+  body.imprime-comp .card{break-inside:auto; padding:.6rem .7rem}
+  body.imprime-comp table.comp{font-size:.72rem}
+  body.imprime-comp table.comp th, body.imprime-comp table.comp td{padding:.2rem .35rem; position:static}
+  body.imprime-comp table.comp thead th{min-width:0}
+  body.imprime-comp table.comp tr{break-inside:avoid}
+  body.imprime-comp .grid-2{break-inside:avoid}
+  body.imprime-comp .fonte{font-size:.66rem}
+  body.imprime-comp table.comp .melhor, body.imprime-comp .chip{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 
 </style>
@@ -531,9 +551,13 @@ footer a{color:var(--verde-lima)}
       <h2>Comparar unidades lado a lado</h2>
       <p style="max-width:none">Dois modos: <b>entre unidades</b> — escolha primeiro o grupo (Estratégicas, HU Brasil ou QUALINEO 3) e compare de duas a quatro maternidades do grupo lado a lado, com o melhor valor destacado nos indicadores que têm direção (mais acompanhante, mais AMIU, menos morbidade) e a opção de incluir a <b>média do grupo</b> como referência; ou <b>a mesma unidade entre anos</b>, marcando os anos desejados para ver a variação e a tendência de cada indicador, também com a opção de incluir a média do grupo.</p>
     </div>
-    <div class="seg" id="segModoComp" style="margin-bottom:1rem">
-      <button data-modo="unidades" class="ativo">Entre unidades</button>
-      <button data-modo="anos">Mesma unidade entre anos</button>
+    <p class="so-impr-comp" id="compImpr"></p>
+    <div class="comp-topo">
+      <div class="seg" id="segModoComp">
+        <button data-modo="unidades" class="ativo">Entre unidades</button>
+        <button data-modo="anos">Mesma unidade entre anos</button>
+      </div>
+      <button class="chip" id="btnPdfComp" title="Imprimir ou salvar o comparativo em PDF">⬇ Relatório comparativo (PDF)</button>
     </div>
     <div id="compModoUnidades">
       <div class="seg" id="segGrupoComp" style="margin-bottom:1rem">
@@ -902,15 +926,15 @@ function grafBarrasV(alvo, vals, cor, fmt = fmtInt){
 function grafRanking(alvo, itens, opts = {}){
   const linhas = itens.filter(i => i.v != null).sort((a,b) => opts.sentido === "menor" ? a.v - b.v : b.v - a.v).slice(0, 15);
   if(!linhas.length){ document.getElementById(alvo).innerHTML = "<p class='suave'>Sem dados na seleção.</p>"; return; }
-  const W = 640, rh = 27, mL = 8, H = linhas.length * rh + 12;
+  const inteiro = !!opts.nomeInteiro, W = 640, rh = inteiro ? 44 : 27, mL = 8, H = linhas.length * rh + 12;
   const max = Math.max(...linhas.map(i => i.v), 1e-9);
   const fmt = opts.fmt || fmtInt;
   let s = `<svg class="graf" viewBox="0 0 ${W} ${H}">`;
   linhas.forEach((it, i) => {
-    const y = 8 + i * rh, w = (W - 275) * it.v / max;
-    s += `<text x="${mL}" y="${y+13}" font-size="11.8" fill="#1D3229">${esc(it.nome.length > 30 ? it.nome.slice(0,29) + "…" : it.nome)}</text>`;
-    s += `<rect x="205" y="${y}" width="${Math.max(w,2).toFixed(1)}" height="${rh-9}" rx="5" fill="${it.cor || "#279261"}"/>`;
-    s += `<text x="${(207 + Math.max(w,2)).toFixed(1)}" y="${y+13}" font-size="11.8" font-weight="700" fill="#1D3229">${fmt(it.v)}</text>`;
+    const y = 8 + i * rh, w = (inteiro ? W - 110 : W - 275) * it.v / max, xb = inteiro ? mL : 205, yb = inteiro ? y + 17 : y;
+    s += `<text x="${mL}" y="${y+13}" font-size="11.8" fill="#1D3229">${esc(inteiro || it.nome.length <= 30 ? it.nome : it.nome.slice(0,29) + "…")}</text>`;
+    s += `<rect x="${xb}" y="${yb}" width="${Math.max(w,2).toFixed(1)}" height="${inteiro ? 16 : rh-9}" rx="5" fill="${it.cor || "#279261"}"/>`;
+    s += `<text x="${(xb + 2 + Math.max(w,2)).toFixed(1)}" y="${yb+13}" font-size="11.8" font-weight="700" fill="#1D3229">${fmt(it.v)}</text>`;
   });
   s += "</svg>";
   document.getElementById(alvo).innerHTML = s;
@@ -1220,7 +1244,7 @@ function desenhaChipsComp(){
   const lst = estado.comparar.map(entradaComp);
   const cores = coresComp(lst);
   el.innerHTML = lst.map((m, i) => `<span class="chip" style="border-color:${cores[i]}; color:${cores[i]}">
-      ${esc(m.nome.length > 34 ? m.nome.slice(0,33) + "…" : m.nome)}
+      ${esc(m.nome)}
       <button aria-label="remover" onclick="removeComp('${m.cnes}')">✕</button></span>`).join("");
 }
 window.removeComp = c => { estado.comparar = estado.comparar.filter(x => x !== c); desenhaChipsComp(); desenhaComparador(); };
@@ -1268,7 +1292,7 @@ function desenhaComparador(){
   <div class="card comp-grid">
     <h3>Indicadores · ${rotAno(a)} <span class="chip">melhor valor destacado</span></h3>
     <div class="tab-wrap"><table class="comp">
-      <thead><tr><th>Indicador</th>${lst.map((m, i) => `<th style="color:${cores[i]}">${esc(m.nome.length > 26 ? m.nome.slice(0,25) + "…" : m.nome)}<br><span class="suave" style="font-weight:400">${m.media ? m.sub : m.uf}</span></th>`).join("")}</tr></thead>
+      <thead><tr><th>Indicador</th>${lst.map((m, i) => `<th style="color:${cores[i]}">${esc(m.nome)}<br><span class="suave" style="font-weight:400">${m.media ? m.sub : m.uf}</span></th>`).join("")}</tr></thead>
       <tbody>${linhas}</tbody></table></div>
     <p class="fonte">O destaque marca o maior valor nos indicadores de boas práticas (AMIU, acompanhante, parto vaginal após cesariana, analgesia) e o menor nos de morbidade (casos de MMG, condições ameaçadoras à vida). Números absolutos, distribuições, ocupação e permanência não têm destaque. Indicadores por estabelecimento: unidades de referência recebem gestantes e recém-nascidos de outros serviços.${temMedia ? " A média do grupo é a média simples das unidades do grupo com dado no ano (as planilhas trazem só os indicadores calculados, sem numeradores e denominadores) e não participa do destaque." : ""}</p>
   </div>
@@ -1287,7 +1311,7 @@ function desenhaComparador(){
       lst.map((m, i) => ({nome:m.nome, cor:cores[i], vals:ANOS.map((_, k) => valorEntrada(m, ind, k)), dash:m.media})),
       {fmt:FMT[ind.fmt], legenda:true});
     document.getElementById("tituloRankComp").textContent = ind.rot + " · " + rotAnoCurto(a);
-    grafRanking("grafCompRank", lst.map((m, i) => ({nome:m.nome, v:valorEntrada(m, ind, a), cor:cores[i]})), {sentido:ind.sentido === "menor" ? "menor" : "maior", fmt:v => fmtInd(ind, v)});
+    grafRanking("grafCompRank", lst.map((m, i) => ({nome:m.nome, v:valorEntrada(m, ind, a), cor:cores[i]})), {nomeInteiro:true, sentido:ind.sentido === "menor" ? "menor" : "maior", fmt:v => fmtInd(ind, v)});
   }
 }
 
@@ -1558,6 +1582,12 @@ function inicia(){
   sPd.addEventListener("change", () => abrirDossie(sPd.value));
   document.getElementById("btnVoltarDossie").addEventListener("click", () => fecharDossie());
   document.getElementById("btnPdfDossie").addEventListener("click", () => window.print());
+  /* 08/12/2026 (coordenação): relatório do comparativo em PDF. Imprime só a seção do comparador, em folha deitada,
+     com as unidades, o ano ou os anos e a média do grupo que estiverem escolhidos na tela. */
+  document.getElementById("btnPdfComp").addEventListener("click", () => {
+    document.getElementById("compImpr").textContent = document.title + " · comparador · relatório gerado em " + new Date().toLocaleDateString("pt-BR");
+    document.body.classList.add("imprime-comp"); window.print(); });
+  window.addEventListener("afterprint", () => document.body.classList.remove("imprime-comp"));
 
   // comparador
   const sC = document.getElementById("selAddComp");

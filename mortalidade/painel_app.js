@@ -830,15 +830,15 @@ function grafLinhas(alvo, series, opts = {}){
 function grafRanking(alvo, itens, opts = {}){
   const linhas = itens.filter(i => i.v != null).sort((a,b) => opts.sentido === "menor" ? a.v - b.v : b.v - a.v).slice(0, 15);
   if(!linhas.length){ document.getElementById(alvo).innerHTML = "<p class='suave'>Sem dados na seleção.</p>"; return; }
-  const W = 640, rh = 27, mL = 8, H = linhas.length * rh + 12;
+  const inteiro = !!opts.nomeInteiro, W = 640, rh = inteiro ? 44 : 27, mL = 8, H = linhas.length * rh + 12;
   const max = Math.max(...linhas.map(i => i.v), 1e-9);
   const fmt = opts.fmt || fmtInt;
   let s = `<svg class="graf" viewBox="0 0 ${W} ${H}">`;
   linhas.forEach((it, i) => {
-    const y = 8 + i * rh, w = (W - 275) * it.v / max;
-    s += `<text x="${mL}" y="${y+13}" font-size="11.8" fill="#1D3229">${esc(it.nome.length > 30 ? it.nome.slice(0,29) + "…" : it.nome)}</text>`;
-    s += `<rect x="205" y="${y}" width="${Math.max(w,2).toFixed(1)}" height="${rh-9}" rx="5" fill="${it.cor || "#279261"}"/>`;
-    s += `<text x="${(207 + Math.max(w,2)).toFixed(1)}" y="${y+13}" font-size="11.8" font-weight="700" fill="#1D3229">${fmt(it.v)}</text>`;
+    const y = 8 + i * rh, w = (inteiro ? W - 110 : W - 275) * it.v / max, xb = inteiro ? mL : 205, yb = inteiro ? y + 17 : y;
+    s += `<text x="${mL}" y="${y+13}" font-size="11.8" fill="#1D3229">${esc(inteiro || it.nome.length <= 30 ? it.nome : it.nome.slice(0,29) + "…")}</text>`;
+    s += `<rect x="${xb}" y="${yb}" width="${Math.max(w,2).toFixed(1)}" height="${inteiro ? 16 : rh-9}" rx="5" fill="${it.cor || "#279261"}"/>`;
+    s += `<text x="${(xb + 2 + Math.max(w,2)).toFixed(1)}" y="${yb+13}" font-size="11.8" font-weight="700" fill="#1D3229">${fmt(it.v)}</text>`;
   });
   s += "</svg>";
   document.getElementById(alvo).innerHTML = s;
@@ -1225,7 +1225,7 @@ function desenhaChipsComp(){
   const cores = coresComp(lst);
   el.innerHTML = lst.map((m, i) => {
     return `<span class="chip" style="border-color:${cores[i]}; color:${cores[i]}">
-      ${esc(m.nome.length > 34 ? m.nome.slice(0,33) + "…" : m.nome)}
+      ${esc(m.nome)}
       <button aria-label="remover" onclick="removeComp('${m.cnes}')">✕</button></span>`;
   }).join("");
 }
@@ -1276,7 +1276,7 @@ function desenhaComparador(){
   <div class="card comp-grid">
     <h3>Indicadores · ${rotAno(a)} <span class="chip">menor mortalidade destacada</span></h3>
     <div class="tab-wrap"><table class="comp">
-      <thead><tr><th>Indicador</th>${lst.map((m, i) => `<th style="color:${cores[i]}">${esc(m.nome.length > 26 ? m.nome.slice(0,25) + "…" : m.nome)}<br><span class="suave" style="font-weight:400">${m.media ? m.sub : m.uf}</span></th>`).join("")}</tr></thead>
+      <thead><tr><th>Indicador</th>${lst.map((m, i) => `<th style="color:${cores[i]}">${esc(m.nome)}<br><span class="suave" style="font-weight:400">${m.media ? m.sub : m.uf}</span></th>`).join("")}</tr></thead>
       <tbody>${linhas}</tbody></table></div>
     <p class="fonte">O destaque marca o menor valor nas taxas e nos percentuais de óbitos potencialmente evitáveis (intraparto, ≥2500 g, causas evitáveis, mal definidas). Números absolutos e indicadores de perfil (faixa de peso, tipo de causa, anomalias) não têm destaque. Taxas por estabelecimento de ocorrência: unidades de referência recebem gestantes e recém-nascidos de outros serviços, o que eleva as taxas.${temMedia ? " O agregado do grupo é a taxa agregada das unidades do grupo — soma dos óbitos ÷ soma dos denominadores (nos números absolutos, média por unidade) — e não participa do destaque." : ""}</p>
   </div>
@@ -1295,7 +1295,7 @@ function desenhaComparador(){
       lst.map((m, i) => ({nome:m.nome, cor:cores[i], vals:ANOS.map((_, k) => valorEntrada(m, ind, k)), dash:m.media})),
       {pct:ind.tipo === "pct", taxa:ind.tipo === "taxa", legenda:true});
     document.getElementById("tituloRankComp").textContent = ind.curto + (ind.unidade ? " (" + ind.unidade + ")" : "") + " · " + rotAnoCurto(a);
-    grafRanking("grafCompRank", lst.map((m, i) => ({nome:m.nome, v:valorEntrada(m, ind, a), cor:cores[i]})), {sentido:"menor", fmt:v => fmtInd(ind, v)});
+    grafRanking("grafCompRank", lst.map((m, i) => ({nome:m.nome, v:valorEntrada(m, ind, a), cor:cores[i]})), {nomeInteiro:true, sentido:"menor", fmt:v => fmtInd(ind, v)});
   }
 }
 
@@ -1749,6 +1749,12 @@ function inicia(){
   sPd.addEventListener("change", () => abrirDossie(sPd.value));
   document.getElementById("btnVoltarDossie").addEventListener("click", () => fecharDossie());
   document.getElementById("btnPdfDossie").addEventListener("click", () => window.print());
+  /* 08/12/2026 (coordenação): relatório do comparativo em PDF. Imprime só a seção do comparador, em folha deitada,
+     com as unidades, o ano ou os anos e a média do grupo que estiverem escolhidos na tela. */
+  document.getElementById("btnPdfComp").addEventListener("click", () => {
+    document.getElementById("compImpr").textContent = document.title + " · comparador · relatório gerado em " + new Date().toLocaleDateString("pt-BR");
+    document.body.classList.add("imprime-comp"); window.print(); });
+  window.addEventListener("afterprint", () => document.body.classList.remove("imprime-comp"));
 
   // comparador
   const sC = document.getElementById("selAddComp");

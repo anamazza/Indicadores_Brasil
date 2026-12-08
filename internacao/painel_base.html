@@ -366,6 +366,11 @@ table.dados.tab-npct th.par{border-right:1px solid rgba(255,255,255,.35)}
 table.comp{border-collapse:collapse; width:100%; font-size:.86rem}
 table.comp th,table.comp td{padding:.5rem .65rem; text-align:right; border-bottom:1px solid var(--borda)}
 table.comp th{position:sticky; top:0; background:var(--branco)}
+/* 08/12/2026 (coordenação): o nome da unidade aparece inteiro no cabeçalho da coluna, em mais de uma linha se preciso */
+table.comp thead th{white-space:normal; vertical-align:bottom; line-height:1.25; min-width:8.5rem}
+table.comp thead th:first-child{min-width:0}
+.comp-topo{display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; justify-content:space-between; margin-bottom:1rem}
+.so-impr-comp{display:none}
 table.comp td:first-child,table.comp th:first-child{text-align:left; font-weight:600}
 table.comp tr.grupo td{background:var(--mint); font-weight:800; color:var(--verde-esmeralda); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase}
 table.comp .melhor{background:#E4F3E8; font-weight:800; border-radius:6px}
@@ -417,6 +422,21 @@ footer a{color:var(--verde-lima)}
   .pagina-dossie{position:static !important; overflow:visible !important; background:#FFF}
   .pd-topo{display:none !important}
   .card{break-inside:avoid; box-shadow:none}
+  /* relatório do comparativo (08/12/2026): só a seção do comparador, em folha deitada */
+  @page comparador{size:A4 landscape; margin:10mm}
+  body.imprime-comp > *:not(#secComparar){display:none !important}
+  body.imprime-comp #secComparar{page:comparador; padding:0 !important; background:#FFF}
+  body.imprime-comp .so-impr-comp{display:block; font-size:.74rem; color:#4E6A5C; margin:0 0 .5rem}
+  body.imprime-comp #secComparar .sec-head p:not(.eyebrow), body.imprime-comp .comp-topo, body.imprime-comp #segGrupoComp, body.imprime-comp .comp-sel{display:none !important}
+  body.imprime-comp .comp-grid, body.imprime-comp .tab-wrap{overflow:visible !important}
+  body.imprime-comp .card{break-inside:auto; padding:.6rem .7rem}
+  body.imprime-comp table.comp{font-size:.72rem}
+  body.imprime-comp table.comp th, body.imprime-comp table.comp td{padding:.2rem .35rem; position:static}
+  body.imprime-comp table.comp thead th{min-width:0}
+  body.imprime-comp table.comp tr{break-inside:avoid}
+  body.imprime-comp .grid-2{break-inside:avoid}
+  body.imprime-comp .fonte{font-size:.66rem}
+  body.imprime-comp table.comp .melhor, body.imprime-comp .chip{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 
 </style>
@@ -531,9 +551,13 @@ footer a{color:var(--verde-lima)}
       <h2>Comparar unidades lado a lado</h2>
       <p style="max-width:none">Dois modos: <b>entre unidades</b> — escolha primeiro o grupo (Estratégicas, HU Brasil ou QUALINEO 3) e compare de duas a quatro maternidades do grupo lado a lado, com o melhor valor destacado nos indicadores que têm direção (mais acompanhante, mais AMIU, menos morbidade) e a opção de incluir a <b>média do grupo</b> como referência; ou <b>a mesma unidade entre anos</b>, marcando os anos desejados para ver a variação e a tendência de cada indicador, também com a opção de incluir a média do grupo.</p>
     </div>
-    <div class="seg" id="segModoComp" style="margin-bottom:1rem">
-      <button data-modo="unidades" class="ativo">Entre unidades</button>
-      <button data-modo="anos">Mesma unidade entre anos</button>
+    <p class="so-impr-comp" id="compImpr"></p>
+    <div class="comp-topo">
+      <div class="seg" id="segModoComp">
+        <button data-modo="unidades" class="ativo">Entre unidades</button>
+        <button data-modo="anos">Mesma unidade entre anos</button>
+      </div>
+      <button class="chip" id="btnPdfComp" title="Imprimir ou salvar o comparativo em PDF">⬇ Relatório comparativo (PDF)</button>
     </div>
     <div id="compModoUnidades">
       <div class="seg" id="segGrupoComp" style="margin-bottom:1rem">
