@@ -179,7 +179,9 @@ print(f"[2b] {novas} unidades novas | total {len(mats)} | por conjunto: {conta}"
 
 # 21/11/2026 (coordenação): saem dos painéis a Unidade Hospitalar de Iauareté (2717387/AM) e o Hospital Dr. Claudionor
 # Couto Roriz (2495279/RO), que não constam da lista de maternidades por grupo de 21/11/2026.
-EXCLUIR = {"2717387", "2495279"}
+# 22/12/2026 (coordenação): saem também o Hospital Geral de Bonsucesso (2269880/RJ), o Hospital Municipal Desembargador
+# Leal Junior (2268922/RJ) e o Hospital Regional Adamastor Teixeira de Oliveira (2798484/RO).
+EXCLUIR = {"2717387", "2495279", "2269880", "2268922", "2798484"}
 antes_exc = len(mats)
 mats[:] = [m for m in mats if m["cnes"].zfill(7) not in EXCLUIR]      # mats é a própria lista de dados["maternidades"]
 print(f"[2b2] unidades retiradas por decisão da coordenação: {antes_exc - len(mats)} | total {len(mats)}")

@@ -1,14 +1,14 @@
 {
  "grupo": "qualineo",
  "nome": "QUALINEO 3",
- "geradoEm": "2026-12-08",
+ "geradoEm": "2026-12-22",
  "unidades": 92,
  "origem": {
-  "index.html": "5e57c6a7c6a62a16f3fafa18f892fd3cb9af2d9e",
-  "nascimentos/index.html": "55252e5a81a3a1cef4299126af933fe3d8b8594a",
-  "internacao/index.html": "4385ae9f7cf60eee1fe44059f0c72527dbef1887",
-  "mortalidade/index.html": "6ac7b2dd3814142c87ae49f8da76926348867175",
-  "habilitacoes/index.html": "d2a902eae1400220430926542881708b88146911",
+  "index.html": "e601410412ce50a33d0cae7a3c06ea75bdb05b6b",
+  "nascimentos/index.html": "b75dc0316acc3b66510504e7c89b1fa4c8906d0c",
+  "internacao/index.html": "72beb74b0c69ef306706c796dfeed73a050156b7",
+  "mortalidade/index.html": "934d57fef058d990aaa36f9628e9fc92a17b8be1",
+  "habilitacoes/index.html": "dc1014d5fb1dc3937a83d1a877dcc18101f2388a",
   "habilitacoes/universo_cnes.json": "f433a90751b9e18c3e2fde50138f893384c12ec8",
   "gerar_paineis_por_grupo.py": "e0a06088be6ddf71562d4ffc0a22bb0b3d9e2448"
  }

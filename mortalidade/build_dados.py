@@ -46,7 +46,9 @@ PERIODO_CSV = {os.path.join(PROJ, "Pipeline_Python", "indicadores_2026S1.csv")} 
 # As linhas dele continuam nos CSV de indicadores, apenas não entram no painel.
 # 21/11/2026 (coordenação): saem dos painéis a Unidade Hospitalar de Iauareté (2717387/AM) e o Hospital Dr. Claudionor
 # Couto Roriz (2495279/RO), que não constam da lista de maternidades por grupo de 21/11/2026.
-EXCLUIR = {"0013846", "2717387", "2495279"}
+# 22/12/2026 (coordenação): saem também o Hospital Geral de Bonsucesso (2269880/RJ), o Hospital Municipal Desembargador
+# Leal Junior (2268922/RJ) e o Hospital Regional Adamastor Teixeira de Oliveira (2798484/RO).
+EXCLUIR = {"0013846", "2717387", "2495279", "2269880", "2268922", "2798484"}
 LISTA_OFICIAL = os.path.join(PROJ, "lista_oficial_2026-11-21.csv")    # LISTA_MATERNIDADES_POR_GRUPO_21112026 (antes, lista_oficial_116.csv)
 RELATORIO = os.path.join(PROJ, "Apresentacoes_Mortalidade_2026-09", "relatorio_geracao.csv")
 PAINEL_NV = os.path.join(DOCS, "Pojeto Apresentações NV_2026", "Painel_2026_Novo")   # leitura apenas
